@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Leo Terminal - 8 Agent</title>
+<script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+body { background:#0a0a0a; color:#00ff88; font-family:monospace; margin:0; padding:10px }
+#chart { height:400px }
+.agent { border:1px solid #00ff88; padding:8px; margin:5px; display:inline-block; width:22% }
+</style>
+</head>
+<body>
+<h2>LEO 當沖終端 - 8 Agent 連線中</h2>
+<div id="chart"></div>
+<div id="agents"></div>
+<script>
+const FINNHUB_KEY = "••••••••••••••••••••••••••••••••••qn6r4g"; // ← 把你的新 Key 貼在這裡
+
+const chart = LightweightCharts.createChart(document.getElementById('chart'), { layout:{background:{color:'#0a0a0a'}, textColor:'#00ff88'}, grid:{vertLines:{color:'#222'},horzLines:{color:'#222'}} });
+const candleSeries = chart.addCandlestickSeries();
+
+// 8個 Agent 狀態
+const names = ["Trend","Volume","Risk","Orderflow","News","Finnhub","Grok","Executor"];
+document.getElementById('agents').innerHTML = names.map(n=>`<div class="agent">${n}: <span id="${n}">待機</span></div>`).join('');
+
+// 範例：抓台積電 2330
+fetch(`https://finnhub.io/api/v1/quote?symbol=2330.TW&token=${FINNHUB_KEY}`)
+.then(r=>r.json()).then(d=>{
+  document.getElementById('Finnhub').innerText = `報價 $${d.c}`;
+});
+</script>
+</body>
+</html>
